@@ -1478,6 +1478,26 @@ const DEVICE_TABLE = [
   { value: "RCBO_C16", group: "RCBO Type C", label: "16A", bs: "BS EN 61009-1", rawTableZs: 1.37, maxZs: rawZs(1.37) },
   { value: "RCBO_C20", group: "RCBO Type C", label: "20A", bs: "BS EN 61009-1", rawTableZs: 1.09, maxZs: rawZs(1.09) },
   { value: "RCBO_C32", group: "RCBO Type C", label: "32A", bs: "BS EN 61009-1", rawTableZs: 0.68, maxZs: rawZs(0.68) },
+  // RCD type A RCBOs (the usual modern RCBO). "Type B/C" in the older RCBO groups above is the
+  // trip CURVE, not the RCD type; these groups name both. Same Table 41.3 Zs as the curve.
+  { value: "RCBO_A_B6",    group: "RCBO Type A, B curve", label: "6A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 7.28, maxZs: rawZs(7.28) },
+  { value: "RCBO_A_B10",   group: "RCBO Type A, B curve", label: "10A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 4.37, maxZs: rawZs(4.37) },
+  { value: "RCBO_A_B16",   group: "RCBO Type A, B curve", label: "16A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 2.73, maxZs: rawZs(2.73) },
+  { value: "RCBO_A_B20",   group: "RCBO Type A, B curve", label: "20A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 2.19, maxZs: rawZs(2.19) },
+  { value: "RCBO_A_B25",   group: "RCBO Type A, B curve", label: "25A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 1.75, maxZs: rawZs(1.75) },
+  { value: "RCBO_A_B32",   group: "RCBO Type A, B curve", label: "32A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 1.37, maxZs: 1.07 },
+  { value: "RCBO_A_B40",   group: "RCBO Type A, B curve", label: "40A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 1.09, maxZs: rawZs(1.09) },
+  { value: "RCBO_A_B50",   group: "RCBO Type A, B curve", label: "50A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 0.87, maxZs: rawZs(0.87) },
+  { value: "RCBO_A_B63",   group: "RCBO Type A, B curve", label: "63A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 0.69, maxZs: rawZs(0.69) },
+  { value: "RCBO_A_C6",    group: "RCBO Type A, C curve", label: "6A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 3.64, maxZs: rawZs(3.64) },
+  { value: "RCBO_A_C10",   group: "RCBO Type A, C curve", label: "10A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 2.19, maxZs: rawZs(2.19) },
+  { value: "RCBO_A_C16",   group: "RCBO Type A, C curve", label: "16A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 1.37, maxZs: rawZs(1.37) },
+  { value: "RCBO_A_C20",   group: "RCBO Type A, C curve", label: "20A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 1.09, maxZs: rawZs(1.09) },
+  { value: "RCBO_A_C25",   group: "RCBO Type A, C curve", label: "25A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 0.87, maxZs: rawZs(0.87) },
+  { value: "RCBO_A_C32",   group: "RCBO Type A, C curve", label: "32A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 0.68, maxZs: rawZs(0.68) },
+  { value: "RCBO_A_C40",   group: "RCBO Type A, C curve", label: "40A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 0.55, maxZs: rawZs(0.55) },
+  { value: "RCBO_A_C50",   group: "RCBO Type A, C curve", label: "50A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 0.44, maxZs: rawZs(0.44) },
+  { value: "RCBO_A_C63",   group: "RCBO Type A, C curve", label: "63A", rcdType: "A", bs: "BS EN 61009-1", rawTableZs: 0.35, maxZs: rawZs(0.35) },
 ];
 
 function populateDeviceSelect() {
@@ -1511,6 +1531,7 @@ document.getElementById("mwDeviceSelect").addEventListener("change", (e) => {
   if (dev && dev.group.startsWith("RCBO")) {
     const hasRcd = document.getElementById("mwHasRcd");
     if (!hasRcd.checked) { hasRcd.checked = true; hasRcd.dispatchEvent(new Event("change")); }
+    if (dev.rcdType) document.getElementById("mwRcdType").value = dev.rcdType;
   }
   document.getElementById("mwDeviceType").value = dev ? `${dev.group} ${dev.label}` : "";
   document.getElementById("mwDeviceBs").value = dev ? dev.bs : "";
